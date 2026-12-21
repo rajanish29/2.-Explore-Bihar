@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import AuthBox from "./AuthBox.jsx";
+import Toolkit from "./Toolkit.jsx";
+import Districts from "./Districts.jsx";
 
 const places = [
   ["Bodh Gaya", "Religious Places"],
@@ -999,19 +1002,22 @@ export default function App() {
       <header>
         <nav>
           <a href="#home" className="brand">
-            EXPLORE<span>BIHAR</span>
+            Bihar<span>Verse</span>
           </a>
 
           <div className="links">
             <a href="#home">Home</a>
             <a href="#intro">Introduction</a>
             <a href="#destinations">Destinations</a>
+            <a href="#districts">Districts</a>
             <a href="#weather">Weather</a>
             <a href="#plan">Cost</a>
+            <a href="#toolkit">Toolkit</a>
             <a href="#ask">Ask</a>
             <a href="#about">About</a>
           </div>
 
+          <AuthBox t={{ login: "Login", logout: "Logout", hello: "Hi" }} />
           <button
             type="button"
             className="button secondary"
@@ -1149,6 +1155,8 @@ export default function App() {
           )}
         </section>
 
+        <Districts />
+
         <section className="content" id="why">
           <div className="section-head">
             <p className="eyebrow">Why Bihar?</p>
@@ -1218,6 +1226,8 @@ export default function App() {
           <TripCalculator />
         </section>
 
+        <Toolkit />
+
         <section id="ask" className="content">
           <h2>Ask about Bihar</h2>
           <p className="muted">
@@ -1228,7 +1238,7 @@ export default function App() {
 
         <section id="about" className="content">
           <div className="about">
-            <h2>About Explore Bihar</h2>
+            <h2>About BiharVerse</h2>
 
             <p>
               A student tourism project designed to help visitors explore
@@ -1248,7 +1258,7 @@ export default function App() {
       <footer>
         <div className="footer-grid">
           <div>
-            <h4>EXPLORE BIHAR</h4>
+            <h4>BiharVerse</h4>
             <p>Discover the history, spirituality, nature and culture of Bihar.</p>
           </div>
           <div>
@@ -1273,7 +1283,7 @@ export default function App() {
           </div>
         </div>
         <div className="copyright">
-          © 2026 Explore Bihar | Independent student project. Check opening
+          © 2026 BiharVerse | Independent student project. Check opening
           hours, fees and prices with the official source before travelling.
         </div>
       </footer>
@@ -1421,6 +1431,12 @@ export default function App() {
                 <h3>5-day weather</h3>
                 <ForecastRow w={weather[places.findIndex(([n]) => n === selected.name)]} />
               </>
+            )}
+
+            {cityPlaces[selected.name] && (
+              <button type="button" className="button secondary" style={{ marginBottom: 14 }} onClick={() => setCityView(selected.name)}>
+                See all places in {selected.name}
+              </button>
             )}
 
             <div className="places-title">
