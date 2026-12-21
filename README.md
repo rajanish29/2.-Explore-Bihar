@@ -20,7 +20,7 @@
 
 ---
 
-## 📖 Abouttt
+## 📖 About
 
 **Explore Bihar** is a tourism website that helps visitors discover the culture, history and travel destinations of Bihar. It is a single-page app built with React and Vite and deployed on Vercel.
 
